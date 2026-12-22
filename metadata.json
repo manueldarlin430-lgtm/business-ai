@@ -1,0 +1,8 @@
+{
+  "name": "Nexo Business AI",
+  "description": "Futuristic AI-powered business management platform featuring autonomous agents, CRM, marketing tools, and secure financial approvals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
