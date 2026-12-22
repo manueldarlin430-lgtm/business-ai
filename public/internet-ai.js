@@ -96,7 +96,7 @@
     try {
       var r = await timeoutFetch('https://text.pollinations.ai/', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: [{ role: 'system', content: 'Eres BUSINESS AI, agente empresarial en espanol. Si hay fuentes, citalas con fecha.' }, { role: 'user', content: prompt }], model: 'openai' })
+        body: JSON.stringify({ messages: [{ role: 'system', content: 'Eres BUSINESS AI, agente empresarial en espanol. Si hay fuentes, citalas con fecha.' }, { role: 'user', content: prompt }], model: 'openai-fast' })
       }, 60000);
       var t = (await r.text()).trim();
       if (r.ok && t.length > 20) return { reply: t, provider: 'servidor-gratis', model: 'pollinations' };
@@ -140,7 +140,7 @@
     if (sources.length && reply.indexOf(sources[0].url) === -1) reply += sourcesBlock(sources);
     if (geminiError) reply += '\n\n(Gemini no respondio ahora: ' + geminiError.slice(0, 160) + '. Se uso el servidor gratis de respaldo.)';
     updateStatus();
-    return { ok: true, reply: reply, text: reply, provider: result.provider, model: result.model, sources: sources, searchedAt: today(), status: statusText() };
+    return { ok: true, source: 'gemini', reply: reply, text: reply, provider: result.provider, model: result.model, sources: sources, searchedAt: today(), status: statusText(), data: { reply: reply, agentId: 'estrategia', autoActions: [], pendingApprovals: [] } };
   }
 
   /* ---------- Intercepta las llamadas /api de la app (no hay servidor en Pages) ---------- */
@@ -157,19 +157,19 @@
       if (raw) payload = JSON.parse(raw);
     } catch (e) {}
     if (path.indexOf('/api/health') !== -1) {
-      return jsonResponse({ ok: true, aiConfigured: !!getKey(), provider: getKey() ? 'gemini' : 'servidor-gratis', model: getKey() ? 'gemini' : 'pollinations', status: statusText() });
+      if (path.indexOf('/api/business/generate') !== -1) { try { var gen = await handleChat({ message: 'Genera contenido empresarial tipo ' + (payload.type || '') + ' para ' + (payload.businessName || '') + ', producto ' + (payload.productName || '') + ', audiencia ' + (payload.audience || '') + ', valor ' + (payload.valueHint || '') + ', tono ' + (payload.tone || '') + '. ' + (payload.extraNotes || '') }); return jsonResponse({ ok: true, source: 'gemini', data: { title: 'Contenido BUSINESS AI', content: gen.reply, highlights: ['Generado por internet', 'Con fuente cuando busca'] } }); } catch (e) { return jsonResponse({ ok: false, error: 'No se pudo generar ahora.' }); } } return jsonResponse({ ok: true, status: statusText() });e, aiConfigured: !!getKey(), provider: getKey() ? 'gemini' : 'servidor-gratis', model: getKey() ? 'gemini' : 'pollinations', status: statusText() });
     }
     if (path.indexOf('/api/business/chat') !== -1 || path.indexOf('/api/chat') !== -1) {
       try { return jsonResponse(await handleChat(payload)); }
       catch (e) { return jsonResponse({ ok: false, error: 'No se pudo conectar con internet ahora. Revisa tu conexion e intentalo de nuevo.' }); }
     }
-    if (path.indexOf('/api/translate') !== -1) {
+    if (path.indexOf('/api/business/translate') !== -1 || path.indexOf('/api/translate') !== -1) {
       try {
         var tr = await handleChat({ message: 'Traduce esto al ' + (payload.targetLanguage || payload.to || 'ingles') + ', solo la traduccion: ' + (payload.text || payload.message || '') });
-        return jsonResponse({ ok: true, translatedText: tr.reply, translation: tr.reply, text: tr.reply });
+        if (path.indexOf('/api/business/generate') !== -1) { try { var gen = await handleChat({ message: 'Genera contenido empresarial tipo ' + (payload.type || '') + ' para ' + (payload.businessName || '') + ', producto ' + (payload.productName || '') + ', audiencia ' + (payload.audience || '') + ', valor ' + (payload.valueHint || '') + ', tono ' + (payload.tone || '') + '. ' + (payload.extraNotes || '') }); return jsonResponse({ ok: true, source: 'gemini', data: { title: 'Contenido BUSINESS AI', content: gen.reply, highlights: ['Generado por internet', 'Con fuente cuando busca'] } }); } catch (e) { return jsonResponse({ ok: false, error: 'No se pudo generar ahora.' }); } } return jsonResponse({ ok: true, status: statusText() });e, source: 'gemini', translatedText: tr.reply, translation: tr.reply, text: tr.reply, data: { translatedText: tr.reply, detectedLang: 'es' } });
       } catch (e) { return jsonResponse({ ok: false, error: 'Traduccion no disponible ahora.' }); }
     }
-    return jsonResponse({ ok: true, status: statusText() });
+    if (path.indexOf('/api/business/generate') !== -1) { try { var gen = await handleChat({ message: 'Genera contenido empresarial tipo ' + (payload.type || '') + ' para ' + (payload.businessName || '') + ', producto ' + (payload.productName || '') + ', audiencia ' + (payload.audience || '') + ', valor ' + (payload.valueHint || '') + ', tono ' + (payload.tone || '') + '. ' + (payload.extraNotes || '') }); return jsonResponse({ ok: true, source: 'gemini', data: { title: 'Contenido BUSINESS AI', content: gen.reply, highlights: ['Generado por internet', 'Con fuente cuando busca'] } }); } catch (e) { return jsonResponse({ ok: false, error: 'No se pudo generar ahora.' }); } } return jsonResponse({ ok: true, status: statusText() });e, status: statusText() });
   };
 
   /* ---------- Interfaz: estado visible + Ajustes/Mas con campo de clave ---------- */
@@ -185,7 +185,7 @@
       var n;
       while ((n = walker.nextNode())) {
         if (/Error de conexi|Modo local activo|se us\u00f3 el Modo Local|Modo Local/i.test(n.nodeValue || '')) {
-          if (n.parentElement && n.parentElement.id !== 'bai-status') n.nodeValue = n.nodeValue.replace(/Error de conexi\u00f3n\s*\u00b7?\s*Modo local activo/gi, statusText()).replace(/No se pudo conectar con Gemini ahora; se us\u00f3 el Modo Local/gi, statusText()).replace(/Modo local activo/gi, statusText());
+          if (n.parentElement && n.parentElement.id !== 'bai-status') n.nodeValue = n.nodeValue.replace(/Error de conexi\u00f3n\s*\u00b7?\s*Modo local activo/gi, statusText()).replace(/No se pudo conectar con Gemini ahora; se us\u00f3 el Modo Local/gi, statusText()).replace(/Modo local activo/gi, statusText()).replace(/Modo Local/g, statusText());
         }
       }
     } catch (e) {}
@@ -199,7 +199,7 @@
     var btn = document.createElement('button');
     btn.id = 'bai-settings-btn'; btn.type = 'button';
     btn.textContent = '\u2699\uFE0F Ajustes / M\u00e1s \u00b7 Clave de Gemini';
-    btn.setAttribute('style', 'position:fixed;right:12px;bottom:92px;z-index:99998;background:#065f46;color:#fff;border:1px solid #10b981;border-radius:999px;padding:10px 14px;font:600 14px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer');
+    btn.setAttribute('style', 'position:fixed;left:12px;bottom:92px;z-index:99998;background:#065f46;color:#fff;border:1px solid #10b981;border-radius:999px;padding:10px 14px;font:600 14px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer');
     document.body.appendChild(btn);
     var panel = document.createElement('div');
     panel.id = 'bai-panel'; panel.hidden = true;
