@@ -322,7 +322,7 @@ export const CrmView: React.FC<CrmViewProps> = ({
 
       {/* Tab: Clientes */}
       {tab === 'clientes' && (
-        <div className="nexo-glass rounded-2xl overflow-hidden">
+        <div className="business-glass rounded-2xl overflow-hidden">
           {filteredClients.length === 0 ? (
             <div className="p-10 text-center space-y-2">
               <p className="text-sm font-medium text-white">{t('crm.noClientsTitle')}</p>
@@ -406,7 +406,7 @@ export const CrmView: React.FC<CrmViewProps> = ({
       {tab === 'oportunidades' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filteredOpps.length === 0 ? (
-            <div className="md:col-span-2 nexo-glass rounded-2xl p-10 text-center space-y-2">
+            <div className="md:col-span-2 business-glass rounded-2xl p-10 text-center space-y-2">
               <p className="text-sm font-medium text-white">{t('crm.noOppsTitle')}</p>
               <p className="text-xs text-slate-400">{t('crm.noOppsBody')}</p>
             </div>
@@ -416,7 +416,7 @@ export const CrmView: React.FC<CrmViewProps> = ({
               return (
                 <article
                   key={opp.id}
-                  className="nexo-card-3d rounded-2xl p-5 flex flex-col justify-between gap-4"
+                  className="business-card-3d rounded-2xl p-5 flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-start justify-between gap-3">
@@ -502,7 +502,7 @@ export const CrmView: React.FC<CrmViewProps> = ({
 
       {/* Tab: Ventas */}
       {tab === 'ventas' && (
-        <div className="nexo-glass rounded-2xl overflow-hidden">
+        <div className="business-glass rounded-2xl overflow-hidden">
           {filteredSales.length === 0 ? (
             <div className="p-10 text-center space-y-2">
               <p className="text-sm font-medium text-white">{t('crm.noSalesTitle')}</p>
@@ -577,25 +577,25 @@ export const CrmView: React.FC<CrmViewProps> = ({
       {tab === 'estadisticas' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="nexo-glass rounded-2xl p-5">
+            <div className="business-glass rounded-2xl p-5">
               <p className="text-xs text-slate-400">{t('crm.statPaid')}</p>
               <p className="mt-2 text-2xl font-mono font-semibold tabular-nums text-white">
                 {formatCurrency(crmStats.totalPaid)}
               </p>
             </div>
-            <div className="nexo-glass rounded-2xl p-5">
+            <div className="business-glass rounded-2xl p-5">
               <p className="text-xs text-slate-400">{t('crm.statTicket')}</p>
               <p className="mt-2 text-2xl font-mono font-semibold tabular-nums text-cyan-300">
                 {formatCurrency(crmStats.avgTicket)}
               </p>
             </div>
-            <div className="nexo-glass rounded-2xl p-5">
+            <div className="business-glass rounded-2xl p-5">
               <p className="text-xs text-slate-400">{t('crm.statWeighted')}</p>
               <p className="mt-2 text-2xl font-mono font-semibold tabular-nums text-violet-300">
                 {formatCurrency(crmStats.weightedPipeline)}
               </p>
             </div>
-            <div className="nexo-glass rounded-2xl p-5">
+            <div className="business-glass rounded-2xl p-5">
               <p className="text-xs text-slate-400">{t('crm.statWinRate')}</p>
               <p className="mt-2 text-2xl font-mono font-semibold tabular-nums text-emerald-300">
                 {crmStats.winRate}%
@@ -603,7 +603,7 @@ export const CrmView: React.FC<CrmViewProps> = ({
             </div>
           </div>
 
-          <div className="nexo-glass rounded-2xl p-6 min-w-0">
+          <div className="business-glass rounded-2xl p-6 min-w-0">
             <h3 className="text-base font-display font-semibold text-white mb-4">
               {t('crm.chartByBiz')}
             </h3>
@@ -634,7 +634,7 @@ export const CrmView: React.FC<CrmViewProps> = ({
       {/* Modal: Client */}
       {clientModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
-          <div className="nexo-glass w-full max-w-lg rounded-2xl p-6 max-h-[90vh] overflow-y-auto">
+          <div className="business-glass w-full max-w-lg rounded-2xl p-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-slate-800">
               <h3 className="text-lg font-display font-semibold text-white">
                 {editingClientId ? t('crm.modalEditClient') : t('crm.modalNewClient')}
@@ -710,7 +710,7 @@ export const CrmView: React.FC<CrmViewProps> = ({
       {/* Modal: Opportunity */}
       {oppModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
-          <div className="nexo-glass w-full max-w-lg rounded-2xl p-6 max-h-[90vh] overflow-y-auto">
+          <div className="business-glass w-full max-w-lg rounded-2xl p-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-slate-800">
               <h3 className="text-lg font-display font-semibold text-white">
                 {editingOppId ? t('crm.modalEditOpp') : t('crm.modalNewOpp')}
@@ -783,7 +783,7 @@ export const CrmView: React.FC<CrmViewProps> = ({
       {/* Modal: Sale */}
       {saleModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
-          <div className="nexo-glass w-full max-w-lg rounded-2xl p-6 max-h-[90vh] overflow-y-auto">
+          <div className="business-glass w-full max-w-lg rounded-2xl p-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-slate-800">
               <h3 className="text-lg font-display font-semibold text-white">
                 {editingSaleId ? t('crm.modalEditSale') : t('crm.modalNewSale')}
@@ -886,7 +886,7 @@ export const CrmView: React.FC<CrmViewProps> = ({
           role="dialog"
           aria-modal="true"
         >
-          <div className="nexo-glass w-full max-w-sm rounded-2xl p-6 space-y-4">
+          <div className="business-glass w-full max-w-sm rounded-2xl p-6 space-y-4">
             <h3 className="text-base font-display font-semibold text-white">
               {t('common.confirmDelete')}
             </h3>

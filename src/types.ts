@@ -171,7 +171,7 @@ export interface HybridPolicy {
 export interface ActivityEntry {
   id: string;
   timestamp: string;
-  agentId: AgentId | 'nexo';
+  agentId: AgentId | 'business';
   actionType: 'automatica' | 'aprobada' | 'rechazada' | 'manual';
   title: string;
   detail: string;
@@ -188,7 +188,7 @@ export interface ChatMessage {
   id: string;
   role: 'user' | 'assistant';
   text: string;
-  agentId?: AgentId | 'nexo';
+  agentId?: AgentId | 'business';
   source?: 'gemini' | 'local';
   fallbackCode?: string;
   fallbackReason?: string;

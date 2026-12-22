@@ -26,7 +26,7 @@ import {
 } from '../services/localTranslator';
 import type { TranslationEntry, TranslatorLang } from '../types';
 
-const HISTORY_STORAGE_KEY = 'nexo_translator_history_v1';
+const HISTORY_STORAGE_KEY = 'business_translator_history_v1';
 const MAX_HISTORY_ITEMS = 40;
 
 interface SpeechRecognitionAlternativeLike {
@@ -365,17 +365,17 @@ export const TranslatorView: React.FC<TranslatorViewProps> = ({
       </div>
 
       {/* Controls & Translator Panels */}
-      <div className="nexo-glass rounded-2xl p-4 sm:p-6 space-y-5">
+      <div className="business-glass rounded-2xl p-4 sm:p-6 space-y-5">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr] items-end">
           <div>
             <label
-              htmlFor="nexo-tr-source"
+              htmlFor="business-tr-source"
               className="mb-1.5 block text-xs font-medium text-slate-300"
             >
               {t('tr.sourceLabel')}
             </label>
             <select
-              id="nexo-tr-source"
+              id="business-tr-source"
               value={sourceLang}
               onChange={(e) => {
                 setSourceLang(e.target.value as TranslatorLang);
@@ -403,13 +403,13 @@ export const TranslatorView: React.FC<TranslatorViewProps> = ({
 
           <div>
             <label
-              htmlFor="nexo-tr-target"
+              htmlFor="business-tr-target"
               className="mb-1.5 block text-xs font-medium text-slate-300"
             >
               {t('tr.targetLabel')}
             </label>
             <select
-              id="nexo-tr-target"
+              id="business-tr-target"
               value={targetLang}
               onChange={(e) => setTargetLang(e.target.value as ConcreteTranslatorLang)}
               className="w-full rounded-xl border border-white/15 bg-slate-950/75 px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/30"
@@ -579,7 +579,7 @@ export const TranslatorView: React.FC<TranslatorViewProps> = ({
       </div>
 
       {/* History */}
-      <div className="nexo-glass rounded-2xl p-4 sm:p-6 space-y-4">
+      <div className="business-glass rounded-2xl p-4 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="flex items-center gap-2 text-base font-semibold text-white">
             <History className="h-4 w-4 text-fuchsia-300" />
@@ -662,7 +662,7 @@ export const TranslatorView: React.FC<TranslatorViewProps> = ({
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
         >
-          <div className="nexo-glass w-full max-w-md rounded-2xl p-5 space-y-4">
+          <div className="business-glass w-full max-w-md rounded-2xl p-5 space-y-4">
             <h3 className="text-base font-semibold text-white">{t('common.confirmDelete')}</h3>
             <p className="text-sm text-slate-300">{t('tr.historyClearConfirm')}</p>
             <div className="flex justify-end gap-2">

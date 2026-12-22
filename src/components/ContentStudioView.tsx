@@ -10,7 +10,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
-import { generateNexoContent } from '../services/aiService';
+import { generateBusinessContent } from '../services/aiService';
 import type { Business, ContentAsset, ContentType, Product } from '../types';
 
 interface ContentStudioViewProps {
@@ -92,7 +92,7 @@ export const ContentStudioView: React.FC<ContentStudioViewProps> = ({
     setNotice(null);
 
     try {
-      const result = await generateNexoContent({
+      const result = await generateBusinessContent({
         type,
         businessName: selectedBusiness?.name || t('cnt.genericBiz'),
         productName: selectedProduct?.name || selectedBusiness?.name || t('cnt.wholeBiz'),
@@ -174,7 +174,7 @@ export const ContentStudioView: React.FC<ContentStudioViewProps> = ({
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         <form
           onSubmit={handleGenerate}
-          className="xl:col-span-5 nexo-glass rounded-2xl p-5 sm:p-6 space-y-5"
+          className="xl:col-span-5 business-glass rounded-2xl p-5 sm:p-6 space-y-5"
         >
           <div>
             <h2 className="text-base font-display font-semibold text-white">
@@ -327,7 +327,7 @@ export const ContentStudioView: React.FC<ContentStudioViewProps> = ({
           </div>
 
           {visibleAssets.length === 0 ? (
-            <div className="nexo-glass rounded-2xl p-10 text-center space-y-2">
+            <div className="business-glass rounded-2xl p-10 text-center space-y-2">
               <p className="text-sm font-medium text-slate-200">{t('cnt.emptyTitle')}</p>
               <p className="text-xs text-slate-400">{t('cnt.emptyBody')}</p>
             </div>
@@ -339,7 +339,7 @@ export const ContentStudioView: React.FC<ContentStudioViewProps> = ({
                   ? t(`cnt.tone.${asset.tone}`)
                   : asset.tone;
                 return (
-                  <article key={asset.id} className="nexo-glass rounded-2xl p-5 space-y-3.5">
+                  <article key={asset.id} className="business-glass rounded-2xl p-5 space-y-3.5">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
                         <p className="text-xs text-slate-400">
@@ -475,7 +475,7 @@ export const ContentStudioView: React.FC<ContentStudioViewProps> = ({
           role="dialog"
           aria-modal="true"
         >
-          <div className="nexo-glass w-full max-w-sm rounded-2xl p-6 space-y-4">
+          <div className="business-glass w-full max-w-sm rounded-2xl p-6 space-y-4">
             <h3 className="text-base font-display font-semibold text-white">
               {t('common.confirmDelete')}
             </h3>

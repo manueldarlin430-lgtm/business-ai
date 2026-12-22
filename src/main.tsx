@@ -28,7 +28,7 @@ async function syncServiceWorkerSafely() {
         );
       }
     } else if (import.meta.env.PROD) {
-      await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+      await navigator.serviceWorker.register('sw.js', { scope: './' });
     }
   } catch {
     // Non-fatal: app stays fully usable even if SW is blocked inside restricted iframes

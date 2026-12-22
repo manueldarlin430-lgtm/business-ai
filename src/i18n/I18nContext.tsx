@@ -2,8 +2,8 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import type { AppLocale } from '../types';
 import { TRANSLATIONS } from './translations';
 
-export const LOCALE_STORAGE_KEY = 'nexo_locale_v1';
-export const TIMEZONE_STORAGE_KEY = 'nexo_timezone_v1';
+export const LOCALE_STORAGE_KEY = 'business_locale_v1';
+export const TIMEZONE_STORAGE_KEY = 'business_timezone_v1';
 export const DEFAULT_TIMEZONE = 'America/Santo_Domingo';
 const VALID_LOCALES: AppLocale[] = ['es-419', 'en', 'pt-BR', 'fr'];
 

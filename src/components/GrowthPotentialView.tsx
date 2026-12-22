@@ -211,7 +211,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
         ? state.products.map((p) => p.name)
         : state.businesses.length > 0
           ? state.businesses.map((b) => b.name)
-          : ['NEXO'];
+          : ['BUSINESS AI'];
     const angles = [
       { key: 'pain', pillar: t('gp.cal8.pain'), topic: (prod: string) => t('gp.cal8.painTopic', { prod }), cta: t('gp.cal8.ctaReply') },
       { key: 'proof', pillar: t('gp.cal8.proof'), topic: (prod: string) => t('gp.cal8.proofTopic', { prod }), cta: t('gp.cal8.ctaCase') },
@@ -287,7 +287,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
 
   const proposalText = `${t('gp.propHeader')}\n${t('gp.propClient')}: ${selectedClient?.name || '—'} (${selectedClient?.company || '—'})\n${t('gp.propOffer')}: ${selectedProd?.name || '—'}\n${t('gp.propPrice')}: ${formatCurrency(propFinalPrice)}${clampedPropDiscount > 0 ? ` (-${clampedPropDiscount}%)` : ''}\n${selectedProd?.description || ''}\n${propNotes ? `\n${propNotes}` : ''}\n\n${t('gp.propFooter')}`;
 
-  const landingText = `${state.businesses[0]?.name || 'NEXO'}\n\n# ${selectedProd?.name || state.businesses[0]?.name || 'Core Offer'}\n${state.businesses[0]?.valueProposition || ''}\n\n• ${t('gp.landBullet1')}\n• ${t('gp.landBullet2')}\n• ${t('gp.landBullet3')}\n\n${t('gp.propPrice')}: ${formatCurrency(selectedProd?.price || 0)}\nCTA: ${t('gp.landCta')}`;
+  const landingText = `${state.businesses[0]?.name || 'BUSINESS AI'}\n\n# ${selectedProd?.name || state.businesses[0]?.name || 'Core Offer'}\n${state.businesses[0]?.valueProposition || ''}\n\n• ${t('gp.landBullet1')}\n• ${t('gp.landBullet2')}\n• ${t('gp.landBullet3')}\n\n${t('gp.propPrice')}: ${formatCurrency(selectedProd?.price || 0)}\nCTA: ${t('gp.landCta')}`;
 
   const waitlistText = `${t('gp.waitlistTitle')}\n${t('gp.waitlistBody')}\n\nFree: ${formatCurrency(0)} · Pro: ${formatCurrency(growth.saasSim.proPrice)}/${t('gp.perMonth')} · Agency: ${formatCurrency(growth.saasSim.agencyPrice)}/${t('gp.perMonth')}\n${t('gp.waitlistCta')}`;
 
@@ -351,7 +351,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
               { label: t('gp.kpiWinRate'), value: `${Math.round(snap.winRatePct)}%`, sub: `${snap.wonCount} / ${snap.wonCount + snap.lostCount}` },
               { label: t('gp.kpiRecurring'), value: formatCurrency(snap.potentialRecurring), sub: t('gp.estimateOnly') },
             ].map((k) => (
-              <div key={k.label} className="nexo-glass rounded-2xl p-4">
+              <div key={k.label} className="business-glass rounded-2xl p-4">
                 <p className="text-[11px] font-medium text-slate-400">{k.label}</p>
                 <p className="mt-1.5 text-xl font-mono font-semibold text-white tabular-nums">
                   {k.value}
@@ -362,7 +362,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
           </div>
 
           {/* Forecast */}
-          <section className="nexo-glass rounded-2xl p-5 sm:p-6 space-y-4">
+          <section className="business-glass rounded-2xl p-5 sm:p-6 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-display font-semibold text-white flex items-center gap-2">
@@ -409,7 +409,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
           </section>
 
           {/* Today's 3 Prioritized Actions */}
-          <section className="nexo-glass rounded-2xl p-5 sm:p-6 space-y-4">
+          <section className="business-glass rounded-2xl p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-display font-semibold text-white">
@@ -428,7 +428,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
                 className="min-h-[36px] px-3 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-xs font-semibold text-cyan-100 inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
-                <span>{t('gp.askNexoBtn')}</span>
+                <span>{t('gp.askBusinessBtn')}</span>
               </button>
             </div>
 
@@ -544,7 +544,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
 
           {/* Opportunity & Client Scoring */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <section className="nexo-glass rounded-2xl p-5 space-y-3">
+            <section className="business-glass rounded-2xl p-5 space-y-3">
               <h3 className="text-base font-display font-semibold text-white">{t('gp.oppScoreTitle')}</h3>
               {scoredOpps.length === 0 ? (
                 <p className="text-xs text-slate-400">{t('gp.emptyOpps')}</p>
@@ -567,7 +567,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
               )}
             </section>
 
-            <section className="nexo-glass rounded-2xl p-5 space-y-3">
+            <section className="business-glass rounded-2xl p-5 space-y-3">
               <h3 className="text-base font-display font-semibold text-white">{t('gp.cliScoreTitle')}</h3>
               {scoredClients.length === 0 ? (
                 <p className="text-xs text-slate-400">{t('gp.emptyClients')}</p>
@@ -599,7 +599,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
       {/* TAB 2: CALCULATORS */}
       {tab === 'calculators' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <section className="nexo-glass rounded-2xl p-5 space-y-4">
+          <section className="business-glass rounded-2xl p-5 space-y-4">
             <h2 className="text-base font-display font-semibold text-white">{t('gp.calcMarginTitle')}</h2>
             <div className="grid grid-cols-3 gap-3 text-xs">
               <label className="space-y-1">
@@ -624,7 +624,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
             {!pmResult.valid && <p className="text-xs text-amber-300">{t('gp.priceInvalid')}</p>}
           </section>
 
-          <section className="nexo-glass rounded-2xl p-5 space-y-4">
+          <section className="business-glass rounded-2xl p-5 space-y-4">
             <h2 className="text-base font-display font-semibold text-white">{t('gp.calcBeTitle')}</h2>
             <label className="block space-y-1 text-xs">
               <span className="text-slate-400">{t('gp.fixedCosts')}</span>
@@ -637,7 +637,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
             {!beResult.feasible && <p className="text-xs text-amber-300">{t('gp.beInvalid')}</p>}
           </section>
 
-          <section className="nexo-glass rounded-2xl p-5 space-y-4">
+          <section className="business-glass rounded-2xl p-5 space-y-4">
             <h2 className="text-base font-display font-semibold text-white">{t('gp.calcFunnelTitle')}</h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
               <label className="space-y-1"><span className="text-slate-400">{t('gp.fnVisitors')}</span><input type="number" lang="en-US" min="0" value={fnVisitors} onChange={(e) => setFnVisitors(parseDec(e.target.value, 0, 100_000_000, 0))} className="w-full min-h-[36px] rounded-lg bg-slate-950 border border-slate-700 px-2 font-mono text-white" /></label>
@@ -653,7 +653,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
             <p className="text-[11px] text-slate-400">{t('gp.pctClampedHint')}</p>
           </section>
 
-          <section className="nexo-glass rounded-2xl p-5 space-y-4">
+          <section className="business-glass rounded-2xl p-5 space-y-4">
             <h2 className="text-base font-display font-semibold text-white">{t('gp.calcCacTitle')}</h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
               <label className="space-y-1"><span className="text-slate-400">{t('gp.cacSpend')}</span><input type="number" lang="en-US" min="0" step="any" value={cacSpend} onChange={(e) => setCacSpend(parseDec(e.target.value, 0, 10_000_000, 0))} className="w-full min-h-[36px] rounded-lg bg-slate-950 border border-slate-700 px-2 font-mono text-white" /></label>
@@ -689,7 +689,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
         <div className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Bundles / Upsells */}
-            <section className="nexo-glass rounded-2xl p-5 space-y-3">
+            <section className="business-glass rounded-2xl p-5 space-y-3">
               <h2 className="text-base font-display font-semibold text-white">{t('gp.bundlesTitle')}</h2>
               {bundleIdeas.length === 0 ? (
                 <p className="text-xs text-slate-400">{t('gp.emptyProducts')}</p>
@@ -707,7 +707,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
             </section>
 
             {/* Ethical Follow-up & Templates */}
-            <section className="nexo-glass rounded-2xl p-5 space-y-3">
+            <section className="business-glass rounded-2xl p-5 space-y-3">
               <h2 className="text-base font-display font-semibold text-white">{t('gp.templatesTitle')}</h2>
               <p className="text-xs text-slate-400">{t('gp.consentNote')}</p>
               {[
@@ -760,7 +760,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
 
           {/* Proposal + Landing builders */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <section className="nexo-glass rounded-2xl p-5 space-y-3">
+            <section className="business-glass rounded-2xl p-5 space-y-3">
               <h2 className="text-base font-display font-semibold text-white">{t('gp.propTitle')}</h2>
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <select aria-label={t('gp.propClient')} value={propClientId} onChange={(e) => setPropClientId(e.target.value)} className="min-h-[38px] rounded-xl bg-slate-950 border border-slate-700 px-2 text-white">
@@ -789,7 +789,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
               </button>
             </section>
 
-            <section className="nexo-glass rounded-2xl p-5 space-y-3">
+            <section className="business-glass rounded-2xl p-5 space-y-3">
               <h2 className="text-base font-display font-semibold text-white">{t('gp.landTitle')}</h2>
               <pre className="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 text-xs text-slate-200 whitespace-pre-wrap font-sans leading-relaxed">{landingText}</pre>
               <div className="flex flex-wrap gap-2">
@@ -806,7 +806,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
           </div>
 
           {/* 30-day calendar */}
-          <section className="nexo-glass rounded-2xl p-5 space-y-3">
+          <section className="business-glass rounded-2xl p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-base font-display font-semibold text-white">{t('gp.cal30Title')}</h2>
               <button
@@ -853,7 +853,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
       {/* TAB 4: EXPERIMENTS & SAAS MONETIZATION */}
       {tab === 'scale' && (
         <div className="space-y-6">
-          <section className="nexo-glass rounded-2xl p-5 space-y-4">
+          <section className="business-glass rounded-2xl p-5 space-y-4">
             <h2 className="text-base font-display font-semibold text-white flex items-center gap-2">
               <FlaskConical className="w-4 h-4 text-violet-300" />
               <span>{t('gp.expTitle')}</span>
@@ -935,7 +935,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
           </section>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <section className="nexo-glass rounded-2xl p-5 space-y-4">
+            <section className="business-glass rounded-2xl p-5 space-y-4">
               <h2 className="text-base font-display font-semibold text-white">{t('gp.saasTitle')}</h2>
               <p className="text-xs text-slate-400">{t('gp.saasNoCharge')}</p>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
@@ -955,7 +955,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
               </button>
             </section>
 
-            <section className="nexo-glass rounded-2xl p-5 space-y-3">
+            <section className="business-glass rounded-2xl p-5 space-y-3">
               <h2 className="text-base font-display font-semibold text-white">{t('gp.affTitle')}</h2>
               <div className="divide-y divide-slate-800/80">
                 {growth.affiliates.map((aff: AffiliateRecord) => (
@@ -998,7 +998,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
       {tab === 'potential' && (
         <div className="space-y-6">
           {/* Goals & 90-day plan */}
-          <section className="nexo-glass rounded-2xl p-5 sm:p-6 space-y-4">
+          <section className="business-glass rounded-2xl p-5 sm:p-6 space-y-4">
             <h2 className="text-base font-display font-semibold text-white flex items-center gap-2">
               <Target className="w-4 h-4 text-emerald-300" />
               <span>{t('gp.goalsTitle')}</span>
@@ -1077,7 +1077,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Skills */}
-            <section className="nexo-glass rounded-2xl p-5 space-y-3">
+            <section className="business-glass rounded-2xl p-5 space-y-3">
               <h3 className="text-base font-display font-semibold text-white">{t('gp.skillsTitle')}</h3>
               {growth.skills.map((sk) => (
                 <div key={sk.id} className="rounded-xl bg-slate-950/70 border border-slate-800 p-3 flex items-center justify-between gap-2 text-xs">
@@ -1122,7 +1122,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
             </section>
 
             {/* Habits & Deep Work */}
-            <section className="nexo-glass rounded-2xl p-5 space-y-4">
+            <section className="business-glass rounded-2xl p-5 space-y-4">
               <h3 className="text-base font-display font-semibold text-white">{t('gp.habitsTitle')}</h3>
               <div className="space-y-2">
                 {growth.habits.map((hb) => (
@@ -1197,7 +1197,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
 
           {/* Decision journal + Weekly review */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <section className="nexo-glass rounded-2xl p-5 space-y-3">
+            <section className="business-glass rounded-2xl p-5 space-y-3">
               <h3 className="text-base font-display font-semibold text-white">{t('gp.journalTitle')}</h3>
               {growth.decisions.slice(0, 4).map((d) => (
                 <div key={d.id} className="rounded-xl bg-slate-950/70 border border-slate-800 p-3 text-xs space-y-1">
@@ -1229,7 +1229,7 @@ export const GrowthPotentialView: React.FC<GrowthPotentialViewProps> = ({
               </form>
             </section>
 
-            <section className="nexo-glass rounded-2xl p-5 space-y-3">
+            <section className="business-glass rounded-2xl p-5 space-y-3">
               <h3 className="text-base font-display font-semibold text-white">{t('gp.reviewTitle')}</h3>
               <textarea rows={2} value={growth.weeklyReview.wins} onChange={(e) => onUpdateGrowth((g) => ({ ...g, weeklyReview: { ...g.weeklyReview, wins: e.target.value, updatedAt: new Date().toISOString().slice(0, 10) } }))} placeholder={t('gp.winsPh')} className="w-full rounded-lg bg-slate-950 border border-slate-700 p-2.5 text-xs text-white" />
               <textarea rows={2} value={growth.weeklyReview.lessons} onChange={(e) => onUpdateGrowth((g) => ({ ...g, weeklyReview: { ...g.weeklyReview, lessons: e.target.value, updatedAt: new Date().toISOString().slice(0, 10) } }))} placeholder={t('gp.lessonsPh')} className="w-full rounded-lg bg-slate-950 border border-slate-700 p-2.5 text-xs text-white" />

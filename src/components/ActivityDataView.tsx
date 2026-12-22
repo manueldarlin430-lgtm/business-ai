@@ -106,7 +106,7 @@ export const ActivityDataView: React.FC<ActivityDataViewProps> = ({
 
       {/* Data Backup & PWA Section */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 nexo-glass rounded-2xl p-5 sm:p-6 space-y-4">
+        <div className="lg:col-span-7 business-glass rounded-2xl p-5 sm:p-6 space-y-4">
           <div>
             <h2 className="text-base font-display font-semibold text-white">
               {t('act.storageTitle')}
@@ -210,7 +210,7 @@ export const ActivityDataView: React.FC<ActivityDataViewProps> = ({
           )}
         </div>
 
-        <div className="lg:col-span-5 nexo-glass rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5">
+        <div className="lg:col-span-5 business-glass rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5">
           <div className="space-y-2">
             <h2 className="text-base font-display font-semibold text-white">
               {t('act.pwaTitle')}
@@ -266,7 +266,7 @@ export const ActivityDataView: React.FC<ActivityDataViewProps> = ({
           </div>
         </div>
 
-        <div className="nexo-glass rounded-2xl divide-y divide-slate-800/70">
+        <div className="business-glass rounded-2xl divide-y divide-slate-800/70">
           {filteredActivities.length === 0 ? (
             <div className="p-10 text-center text-xs text-slate-400">{t('act.empty')}</div>
           ) : (
@@ -278,7 +278,7 @@ export const ActivityDataView: React.FC<ActivityDataViewProps> = ({
                 <div className="min-w-0">
                   <p className="text-xs text-slate-400 flex flex-wrap items-center gap-x-2">
                     <span className="text-cyan-300 font-medium">
-                      {act.agentId === 'nexo'
+                      {act.agentId === 'business'
                         ? t('act.coreName')
                         : agentMap.get(act.agentId) || act.agentId}
                     </span>
@@ -313,7 +313,7 @@ export const ActivityDataView: React.FC<ActivityDataViewProps> = ({
       {/* Confirm Reset Modal */}
       {confirmReset && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
-          <div className="nexo-glass w-full max-w-sm rounded-2xl p-6 space-y-4">
+          <div className="business-glass w-full max-w-sm rounded-2xl p-6 space-y-4">
             <h3 className="text-base font-display font-semibold text-white">
               {confirmReset === 'demo' ? t('act.confirmDemoTitle') : t('act.confirmEmptyTitle')}
             </h3>

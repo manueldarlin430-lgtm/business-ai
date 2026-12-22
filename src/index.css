@@ -84,22 +84,22 @@
   }
 }
 
-.nexo-aurora-cyan {
+.business-aurora-cyan {
   animation: auroraDriftOne 20s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
-.nexo-aurora-violet {
+.business-aurora-violet {
   animation: auroraDriftTwo 24s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
-.nexo-aurora-magenta {
+.business-aurora-magenta {
   animation: auroraDriftThree 28s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
-.nexo-holo-grid {
+.business-holo-grid {
   background-image:
     linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(139, 92, 246, 0.06) 1px, transparent 1px);
@@ -108,7 +108,7 @@
 }
 
 /* Frosted glass surface with luminous top specular edge */
-.nexo-glass {
+.business-glass {
   background: linear-gradient(
     155deg,
     rgba(15, 23, 48, 0.78) 0%,
@@ -123,7 +123,7 @@
 }
 
 /* 3D depth card with luminous hover border and fast compositor settling */
-.nexo-card-3d {
+.business-card-3d {
   background: linear-gradient(
     155deg,
     rgba(15, 23, 48, 0.78) 0%,
@@ -141,7 +141,7 @@
   transform-style: preserve-3d;
 }
 
-.nexo-card-3d:hover {
+.business-card-3d:hover {
   transform: translate3d(0, -3px, 0) perspective(900px) rotateX(1deg);
   border-color: rgba(56, 189, 248, 0.34);
   box-shadow:
@@ -150,19 +150,19 @@
     0 10px 24px -14px rgba(139, 92, 246, 0.2);
 }
 
-.nexo-orbit-spin-1 {
+.business-orbit-spin-1 {
   animation: orbitSpinSlow 16s linear infinite;
 }
 
-.nexo-orbit-spin-2 {
+.business-orbit-spin-2 {
   animation: orbitSpinReverse 22s linear infinite;
 }
 
-.nexo-orbit-spin-3 {
+.business-orbit-spin-3 {
   animation: orbitSpinSlow 11s linear infinite;
 }
 
-.nexo-core-breathe {
+.business-core-breathe {
   animation: coreBreathe 4.2s ease-in-out infinite;
 }
 
@@ -194,16 +194,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nexo-aurora-cyan,
-  .nexo-aurora-violet,
-  .nexo-aurora-magenta,
-  .nexo-orbit-spin-1,
-  .nexo-orbit-spin-2,
-  .nexo-orbit-spin-3,
-  .nexo-core-breathe {
+  .business-aurora-cyan,
+  .business-aurora-violet,
+  .business-aurora-magenta,
+  .business-orbit-spin-1,
+  .business-orbit-spin-2,
+  .business-orbit-spin-3,
+  .business-core-breathe {
     animation: none !important;
   }
-  .nexo-card-3d:hover {
+  .business-card-3d:hover {
     transform: none;
   }
 }

@@ -140,7 +140,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   return (
     <div className="space-y-8">
       {/* Hero Command Deck with Infinite Deep Space Scene */}
-      <section className="nexo-glass rounded-3xl p-6 sm:p-8 lg:py-10 relative overflow-hidden">
+      <section className="business-glass rounded-3xl p-6 sm:p-8 lg:py-10 relative overflow-hidden">
         <DeepSpaceScene />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center gap-8">
           <div className="flex-1 min-w-0 space-y-4">
@@ -233,7 +233,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('crm')}
-            className="nexo-card-3d rounded-2xl p-5 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            className="business-card-3d rounded-2xl p-5 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
             <p className="text-xs font-medium text-slate-400">{t('dash.kpiRevenue')}</p>
             <p className="mt-2 text-2xl sm:text-3xl font-mono font-semibold text-white tabular-nums">
@@ -249,7 +249,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('crm')}
-            className="nexo-card-3d rounded-2xl p-5 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            className="business-card-3d rounded-2xl p-5 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
             <p className="text-xs font-medium text-slate-400">{t('dash.kpiPipeline')}</p>
             <p className="mt-2 text-2xl sm:text-3xl font-mono font-semibold text-white tabular-nums">
@@ -267,7 +267,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('crm')}
-            className="nexo-card-3d rounded-2xl p-5 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            className="business-card-3d rounded-2xl p-5 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
             <p className="text-xs font-medium text-slate-400">{t('dash.kpiProb')}</p>
             <p className="mt-2 text-2xl sm:text-3xl font-mono font-semibold text-white tabular-nums">
@@ -284,7 +284,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('approvals')}
-            className="nexo-card-3d rounded-2xl p-5 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400"
+            className="business-card-3d rounded-2xl p-5 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400"
           >
             <p className="text-xs font-medium text-slate-400">{t('dash.kpiApprovals')}</p>
             <p className="mt-2 text-2xl sm:text-3xl font-mono font-semibold text-white tabular-nums">
@@ -305,7 +305,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
       {/* Interactive Recharts Section */}
       <section className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-        <div className="xl:col-span-7 nexo-glass rounded-2xl p-5 sm:p-6 min-w-0">
+        <div className="xl:col-span-7 business-glass rounded-2xl p-5 sm:p-6 min-w-0">
           <div className="flex items-center justify-between gap-4 mb-5">
             <div>
               <h3 className="text-base font-display font-semibold text-white">
@@ -324,11 +324,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <ResponsiveContainer width="100%" height="100%" minWidth={0}>
               <AreaChart data={revenueSeries} margin={{ top: 8, right: 12, left: -10, bottom: 0 }}>
                 <defs>
-                  <linearGradient id="nexoAreaCyan" x1="0" y1="0" x2="0" y2="1">
+                  <linearGradient id="businessAreaCyan" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#22d3ee" stopOpacity={0.45} />
                     <stop offset="95%" stopColor="#22d3ee" stopOpacity={0.02} />
                   </linearGradient>
-                  <linearGradient id="nexoAreaViolet" x1="0" y1="0" x2="0" y2="1">
+                  <linearGradient id="businessAreaViolet" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#a855f7" stopOpacity={0.32} />
                     <stop offset="95%" stopColor="#a855f7" stopOpacity={0.01} />
                   </linearGradient>
@@ -358,7 +358,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   name={t('dash.chartProjected')}
                   stroke="#a855f7"
                   strokeWidth={2}
-                  fill="url(#nexoAreaViolet)"
+                  fill="url(#businessAreaViolet)"
                 />
                 <Area
                   type="monotone"
@@ -366,14 +366,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   name={t('dash.chartReal')}
                   stroke="#22d3ee"
                   strokeWidth={2.5}
-                  fill="url(#nexoAreaCyan)"
+                  fill="url(#businessAreaCyan)"
                 />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="xl:col-span-5 nexo-glass rounded-2xl p-5 sm:p-6 min-w-0">
+        <div className="xl:col-span-5 business-glass rounded-2xl p-5 sm:p-6 min-w-0">
           <div className="flex items-center justify-between gap-4 mb-5">
             <div>
               <h3 className="text-base font-display font-semibold text-white">
@@ -395,7 +395,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <ResponsiveContainer width="100%" height="100%" minWidth={0}>
               <BarChart data={stageSeries} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
                 <defs>
-                  <linearGradient id="nexoBarGrad" x1="0" y1="0" x2="0" y2="1">
+                  <linearGradient id="businessBarGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#ec4899" stopOpacity={0.95} />
                     <stop offset="100%" stopColor="#8b5cf6" stopOpacity={0.7} />
                   </linearGradient>
@@ -420,7 +420,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   }}
                   formatter={(value) => [formatCurrency(Number(value ?? 0)), '']}
                 />
-                <Bar dataKey="valor" fill="url(#nexoBarGrad)" radius={[8, 8, 0, 0]} maxBarSize={38} />
+                <Bar dataKey="valor" fill="url(#businessBarGrad)" radius={[8, 8, 0, 0]} maxBarSize={38} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -429,7 +429,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
       {/* Operational Split: Approvals & Specialist Agents */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-6 nexo-glass rounded-2xl p-5 sm:p-6 flex flex-col">
+        <div className="lg:col-span-6 business-glass rounded-2xl p-5 sm:p-6 flex flex-col">
           <div className="flex items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
             <div>
               <h3 className="text-base font-display font-semibold text-white">
@@ -494,7 +494,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           )}
         </div>
 
-        <div className="lg:col-span-6 nexo-glass rounded-2xl p-5 sm:p-6 flex flex-col">
+        <div className="lg:col-span-6 business-glass rounded-2xl p-5 sm:p-6 flex flex-col">
           <div className="flex items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
             <div>
               <h3 className="text-base font-display font-semibold text-white">

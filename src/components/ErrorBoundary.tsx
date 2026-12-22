@@ -18,14 +18,14 @@ interface RecoveryCopy {
 function getRecoveryCopy(): RecoveryCopy {
   let lang = 'es-419';
   try {
-    lang = window.localStorage.getItem('nexo_locale_v1') || 'es-419';
+    lang = window.localStorage.getItem('business_locale_v1') || 'es-419';
   } catch {
     lang = 'es-419';
   }
 
   if (lang.startsWith('en')) {
     return {
-      title: 'NEXO could not display this screen',
+      title: 'BUSINESS AI could not display this screen',
       subtitle:
         'An unexpected error was caught safely. Your business data saved in this browser remains intact.',
       retry: 'Try again',
@@ -36,7 +36,7 @@ function getRecoveryCopy(): RecoveryCopy {
   }
   if (lang.startsWith('pt')) {
     return {
-      title: 'O NEXO não conseguiu exibir esta tela',
+      title: 'O BUSINESS AI não conseguiu exibir esta tela',
       subtitle:
         'Um erro inesperado foi capturado com segurança. Seus dados comerciais salvos neste navegador permanecem intactos.',
       retry: 'Tentar novamente',
@@ -47,7 +47,7 @@ function getRecoveryCopy(): RecoveryCopy {
   }
   if (lang.startsWith('fr')) {
     return {
-      title: 'NEXO n’a pas pu afficher cet écran',
+      title: 'BUSINESS AI n’a pas pu afficher cet écran',
       subtitle:
         'Une erreur inattendue a été interceptée en toute sécurité. Vos données enregistrées dans ce navigateur restent intactes.',
       retry: 'Réessayer',
@@ -57,7 +57,7 @@ function getRecoveryCopy(): RecoveryCopy {
     };
   }
   return {
-    title: 'NEXO no pudo mostrar esta pantalla',
+    title: 'BUSINESS AI no pudo mostrar esta pantalla',
     subtitle:
       'Capturamos un error inesperado de forma segura. Tus datos de negocio guardados en este navegador siguen intactos.',
     retry: 'Reintentar',
@@ -84,7 +84,7 @@ export class ErrorBoundary extends React.Component<
   componentDidCatch(error: Error): void {
     // Log only sanitized message in dev without leaking secrets or workspace contents
     if (import.meta.env.DEV) {
-      console.error('[NEXO ErrorBoundary]', error?.name, error?.message);
+      console.error('[BUSINESS AI ErrorBoundary]', error?.name, error?.message);
     }
   }
 
@@ -121,7 +121,7 @@ export class ErrorBoundary extends React.Component<
 
     return (
       <div className="min-h-screen bg-[#050816] text-slate-100 flex items-center justify-center p-4">
-        <div className="nexo-glass w-full max-w-lg rounded-3xl p-6 sm:p-8 space-y-5 text-center">
+        <div className="business-glass w-full max-w-lg rounded-3xl p-6 sm:p-8 space-y-5 text-center">
           <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-amber-300">
             <AlertTriangle className="w-7 h-7" />
           </div>

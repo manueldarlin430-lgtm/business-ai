@@ -1,6 +1,6 @@
 import type { GrowthData, WorkspaceState } from '../types';
 
-export const STORAGE_KEY = 'nexo_business_ai_workspace_v1';
+export const STORAGE_KEY = 'business_ai_workspace_v1';
 
 export function createDefaultGrowthData(): GrowthData {
   return {
@@ -706,7 +706,7 @@ export function createDemoWorkspace(): WorkspaceState {
       },
       {
         id: 'automatizacion',
-        name: 'Nexo Ops',
+        name: 'Business AI Ops',
         role: 'Flujos y Respaldo Operativo',
         department: 'Automatización',
         description: 'Sincroniza datos locales, limpia registros duplicados y supervisa reglas del modelo híbrido.',
@@ -801,9 +801,9 @@ export function createDemoWorkspace(): WorkspaceState {
       {
         id: 'msg-welcome',
         role: 'assistant',
-        agentId: 'nexo',
+        agentId: 'business',
         source: 'local',
-        text: 'Hola Daniel. El núcleo híbrido de NEXO BUSINESS AI está operativo con tus 3 negocios, 7 agentes especialistas y 3 solicitudes pendientes de aprobación.\n\nEjecutaré de inmediato cualquier análisis, tarea interna o borrador seguro, y te pediré autorización antes de gastar dinero, publicar contenido o enviar campañas. ¿Qué orden quieres ejecutar ahora?',
+        text: 'Hola Daniel. El núcleo híbrido de BUSINESS AI está operativo con tus 3 negocios, 7 agentes especialistas y 3 solicitudes pendientes de aprobación.\n\nEjecutaré de inmediato cualquier análisis, tarea interna o borrador seguro, y te pediré autorización antes de gastar dinero, publicar contenido o enviar campañas. ¿Qué orden quieres ejecutar ahora?',
         createdAt: '2026-12-21T09:00:00Z',
       },
     ],
@@ -825,7 +825,7 @@ export function createEmptyWorkspace(): WorkspaceState {
       {
         id: `act-${Date.now()}`,
         timestamp: new Date().toISOString(),
-        agentId: 'nexo',
+        agentId: 'business',
         actionType: 'manual',
         title: 'Espacio de trabajo reiniciado en limpio',
         detail: 'Se vaciaron los datos de demostración. Todo lo que crees se guardará localmente.',
@@ -836,7 +836,7 @@ export function createEmptyWorkspace(): WorkspaceState {
       {
         id: `msg-${Date.now()}`,
         role: 'assistant',
-        agentId: 'nexo',
+        agentId: 'business',
         source: 'local',
         text: 'Espacio de trabajo iniciado desde cero. Crea tu primer negocio o dame una orden para que los agentes especialistas empiecen a estructurar tu operación.',
         createdAt: new Date().toISOString(),

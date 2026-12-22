@@ -413,9 +413,9 @@ export function validateAndSanitizeWorkspaceImport(
           id: sanitizeId(a.id, 'act'),
           timestamp: sanitizeIsoStr(a.timestamp),
           agentId:
-            a.agentId === 'nexo' || VALID_AGENT_IDS.includes(a.agentId as AgentId)
-              ? (a.agentId as AgentId | 'nexo')
-              : 'nexo',
+            a.agentId === 'business' || VALID_AGENT_IDS.includes(a.agentId as AgentId)
+              ? (a.agentId as AgentId | 'business')
+              : 'business',
           actionType:
             a.actionType === 'automatica' ||
             a.actionType === 'aprobada' ||
@@ -441,8 +441,8 @@ export function validateAndSanitizeWorkspaceImport(
             role,
             text: role === 'assistant' ? normalizeCurrencyDuplicates(rawText) : rawText,
             agentId:
-              m.agentId === 'nexo' || VALID_AGENT_IDS.includes(m.agentId as AgentId)
-                ? (m.agentId as AgentId | 'nexo')
+              m.agentId === 'business' || VALID_AGENT_IDS.includes(m.agentId as AgentId)
+                ? (m.agentId as AgentId | 'business')
                 : undefined,
             source: m.source === 'gemini' ? 'gemini' : m.source === 'local' ? 'local' : undefined,
             fallbackCode: inferredCode,

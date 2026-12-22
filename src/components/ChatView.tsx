@@ -85,9 +85,9 @@ export const ChatView: React.FC<ChatViewProps> = ({
     await onSendMessage(text, selectedAgent === 'auto' ? undefined : selectedAgent);
   };
 
-  const agentName = (id?: AgentId | 'nexo') => {
-    if (!id || id === 'nexo') return t('chat.superagent');
-    return state.agents.find((a) => a.id === id)?.name || 'NEXO';
+  const agentName = (id?: AgentId | 'business') => {
+    if (!id || id === 'business') return t('chat.superagent');
+    return state.agents.find((a) => a.id === id)?.name || 'BUSINESS AI';
   };
 
   const formatTime = (iso: string) => {
@@ -125,7 +125,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
   return (
     <div className="flex flex-col h-[calc(100vh-11.5rem)] lg:h-[calc(100vh-7rem)] min-h-[540px] gap-4">
       {/* Header strip */}
-      <div className="nexo-glass rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shrink-0">
+      <div className="business-glass rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shrink-0">
         <div className="flex items-center gap-4 min-w-0">
           <OrbitalCore size="sm" thinking={isThinking} />
           <div className="min-w-0">
@@ -203,7 +203,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
       </div>
 
       {/* Message stream */}
-      <div className="flex-1 overflow-y-auto nexo-glass rounded-2xl p-4 sm:p-6 space-y-5">
+      <div className="flex-1 overflow-y-auto business-glass rounded-2xl p-4 sm:p-6 space-y-5">
         {state.chatMessages.map((msg) => {
           const isUser = msg.role === 'user';
           return (
@@ -367,7 +367,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
       {/* Composer */}
       <form
         onSubmit={handleSubmit}
-        className="nexo-glass rounded-2xl p-3 flex items-center gap-3 shrink-0"
+        className="business-glass rounded-2xl p-3 flex items-center gap-3 shrink-0"
       >
         <input
           type="text"
@@ -394,7 +394,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
           role="dialog"
           aria-modal="true"
         >
-          <div className="nexo-glass w-full max-w-sm rounded-2xl p-6 space-y-4">
+          <div className="business-glass w-full max-w-sm rounded-2xl p-6 space-y-4">
             <h3 className="text-base font-display font-semibold text-white">
               {t('common.confirmDelete')}
             </h3>

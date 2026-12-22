@@ -59,7 +59,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           aria-modal="true"
           aria-labelledby="pwa-guide-title"
         >
-          <div className="nexo-glass w-full max-w-md rounded-2xl p-6 text-slate-100">
+          <div className="business-glass w-full max-w-md rounded-2xl p-6 text-slate-100">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300">

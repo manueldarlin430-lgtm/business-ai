@@ -58,17 +58,17 @@ export const OrbitalCore: React.FC<OrbitalCoreProps> = ({
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="nexoRingCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id="businessRingCyan" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.95" />
             <stop offset="50%" stopColor="#818cf8" stopOpacity="0.4" />
             <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.1" />
           </linearGradient>
-          <linearGradient id="nexoRingViolet" x1="100%" y1="0%" x2="0%" y2="100%">
+          <linearGradient id="businessRingViolet" x1="100%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stopColor="#a855f7" stopOpacity="0.95" />
             <stop offset="60%" stopColor="#ec4899" stopOpacity="0.45" />
             <stop offset="100%" stopColor="#6366f1" stopOpacity="0.1" />
           </linearGradient>
-          <linearGradient id="nexoRingMagenta" x1="0%" y1="100%" x2="100%" y2="0%">
+          <linearGradient id="businessRingMagenta" x1="0%" y1="100%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#ec4899" stopOpacity="0.9" />
             <stop offset="50%" stopColor="#22d3ee" stopOpacity="0.45" />
             <stop offset="100%" stopColor="#a855f7" stopOpacity="0.1" />
@@ -88,7 +88,7 @@ export const OrbitalCore: React.FC<OrbitalCoreProps> = ({
 
         {/* Orbit 1 */}
         <g
-          className="nexo-orbit-spin-1"
+          className="business-orbit-spin-1"
           style={{ transformOrigin: '100px 100px', animationDuration: thinking ? '5s' : '16s' }}
         >
           <ellipse
@@ -98,7 +98,7 @@ export const OrbitalCore: React.FC<OrbitalCoreProps> = ({
             ry="34"
             transform="rotate(-28 100 100)"
             fill="none"
-            stroke="url(#nexoRingCyan)"
+            stroke="url(#businessRingCyan)"
             strokeWidth="2.2"
           />
           <circle cx="174" cy="60" r="4.5" fill="#22d3ee" />
@@ -106,7 +106,7 @@ export const OrbitalCore: React.FC<OrbitalCoreProps> = ({
 
         {/* Orbit 2 */}
         <g
-          className="nexo-orbit-spin-2"
+          className="business-orbit-spin-2"
           style={{ transformOrigin: '100px 100px', animationDuration: thinking ? '7s' : '22s' }}
         >
           <ellipse
@@ -116,7 +116,7 @@ export const OrbitalCore: React.FC<OrbitalCoreProps> = ({
             ry="34"
             transform="rotate(32 100 100)"
             fill="none"
-            stroke="url(#nexoRingViolet)"
+            stroke="url(#businessRingViolet)"
             strokeWidth="2.2"
           />
           <circle cx="28" cy="144" r="4" fill="#c084fc" />
@@ -124,7 +124,7 @@ export const OrbitalCore: React.FC<OrbitalCoreProps> = ({
 
         {/* Orbit 3 */}
         <g
-          className="nexo-orbit-spin-3"
+          className="business-orbit-spin-3"
           style={{ transformOrigin: '100px 100px', animationDuration: thinking ? '4s' : '11s' }}
         >
           <ellipse
@@ -134,7 +134,7 @@ export const OrbitalCore: React.FC<OrbitalCoreProps> = ({
             ry="28"
             transform="rotate(90 100 100)"
             fill="none"
-            stroke="url(#nexoRingMagenta)"
+            stroke="url(#businessRingMagenta)"
             strokeWidth="1.8"
           />
           <circle cx="100" cy="32" r="3.8" fill="#f472b6" />
@@ -143,7 +143,7 @@ export const OrbitalCore: React.FC<OrbitalCoreProps> = ({
 
       {/* Central Crystalline Sphere */}
       <div
-        className={`nexo-core-breathe absolute rounded-full flex items-center justify-center font-display font-bold tracking-tight text-white bg-gradient-to-br from-cyan-400 via-violet-600 to-fuchsia-600 shadow-[0_0_32px_rgba(34,211,238,0.55)] ring-1 ring-white/40 transition-transform duration-200 ${
+        className={`business-core-breathe absolute rounded-full flex items-center justify-center font-display font-bold tracking-tight text-white bg-gradient-to-br from-cyan-400 via-violet-600 to-fuchsia-600 shadow-[0_0_32px_rgba(34,211,238,0.55)] ring-1 ring-white/40 transition-transform duration-200 ${
           onClick ? 'group-hover:scale-105' : ''
         } ${coreDims}`}
       >

@@ -52,7 +52,7 @@ const TranslatorView = lazy(() =>
 import {
   type AiHealthInfo,
   probeAiHealth,
-  sendNexoChatCommand,
+  sendBusinessChatCommand,
 } from './services/aiService';
 import type { AgentId, ContentAsset, SectionId } from './types';
 
@@ -155,7 +155,7 @@ export function App() {
     chatAbortRef.current = controller;
     setIsThinking(true);
     try {
-      const result = await sendNexoChatCommand(
+      const result = await sendBusinessChatCommand(
         text,
         ws.state,
         preferredAgent,
@@ -262,10 +262,10 @@ export function App() {
     <div className="min-h-screen bg-[#050816] text-slate-100 relative overflow-x-clip">
       {/* Cosmic animated auroras & holographic grid */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <div className="nexo-aurora-cyan absolute -top-32 -left-24 w-[42rem] h-[42rem] rounded-full bg-cyan-500/20 blur-[130px]" />
-        <div className="nexo-aurora-violet absolute top-1/4 -right-32 w-[46rem] h-[46rem] rounded-full bg-violet-600/20 blur-[140px]" />
-        <div className="nexo-aurora-magenta absolute -bottom-40 left-1/3 w-[38rem] h-[38rem] rounded-full bg-fuchsia-600/18 blur-[135px]" />
-        <div className="nexo-holo-grid absolute inset-0 opacity-75" />
+        <div className="business-aurora-cyan absolute -top-32 -left-24 w-[42rem] h-[42rem] rounded-full bg-cyan-500/20 blur-[130px]" />
+        <div className="business-aurora-violet absolute top-1/4 -right-32 w-[46rem] h-[46rem] rounded-full bg-violet-600/20 blur-[140px]" />
+        <div className="business-aurora-magenta absolute -bottom-40 left-1/3 w-[38rem] h-[38rem] rounded-full bg-fuchsia-600/18 blur-[135px]" />
+        <div className="business-holo-grid absolute inset-0 opacity-75" />
       </div>
 
       <div className="relative z-10 flex min-h-screen">
@@ -354,7 +354,7 @@ export function App() {
               >
                 {section === 'chat'
                   ? t('app.approvalsCount', { count: pendingApprovalsCount })
-                  : t('app.orderNexo')}
+                  : t('app.orderBusiness')}
               </button>
             </div>
           </header>
@@ -362,7 +362,7 @@ export function App() {
           <main className="flex-1 w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-24 lg:pb-10">
             <Suspense
               fallback={
-                <div className="nexo-glass rounded-2xl p-8 flex items-center justify-center gap-3 text-sm text-cyan-100/90 min-h-[240px]">
+                <div className="business-glass rounded-2xl p-8 flex items-center justify-center gap-3 text-sm text-cyan-100/90 min-h-[240px]">
                   <span className="w-4 h-4 rounded-full border-2 border-cyan-400/30 border-t-cyan-300 animate-spin" />
                   <span>{t('app.loadingView')}</span>
                 </div>
@@ -405,10 +405,10 @@ export function App() {
                 onCancelAndUseLocal={handleCancelChatAndUseLocal}
                 onClearChat={() => {
                   const resetMsg: Record<string, string> = {
-                    'es-419': 'Conversación reiniciada. Tus negocios, clientes, agentes y aprobaciones siguen intactos. ¿Qué orden deseas dar a NEXO?',
-                    en: 'Conversation reset. Your businesses, clients, agents, and approvals remain intact. What would you like NEXO to do?',
-                    'pt-BR': 'Conversa reiniciada. Seus negócios, clientes, agentes e aprovações continuam intactos. Qual ordem deseja dar ao NEXO?',
-                    fr: 'Conversation réinitialisée. Vos entreprises, clients, agents et approbations sont intacts. Que souhaitez-vous confier à NEXO ?',
+                    'es-419': 'Conversación reiniciada. Tus negocios, clientes, agentes y aprobaciones siguen intactos. ¿Qué orden deseas dar a BUSINESS AI?',
+                    en: 'Conversation reset. Your businesses, clients, agents, and approvals remain intact. What would you like BUSINESS AI to do?',
+                    'pt-BR': 'Conversa reiniciada. Seus negócios, clientes, agentes e aprovações continuam intactos. Qual ordem deseja dar ao BUSINESS AI?',
+                    fr: 'Conversation réinitialisée. Vos entreprises, clients, agents et approbations sont intacts. Que souhaitez-vous confier à BUSINESS AI ?',
                   };
                   ws.clearChat(resetMsg[locale] || resetMsg['es-419']);
                 }}

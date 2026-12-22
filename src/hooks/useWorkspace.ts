@@ -233,7 +233,7 @@ export function useWorkspace() {
           businesses: prev.businesses.filter((b) => b.id !== id),
           products: prev.products.filter((p) => p.businessId !== id),
           activities: appendActivity(prev, {
-            agentId: 'nexo',
+            agentId: 'business',
             actionType: 'manual',
             title: `Negocio eliminado: ${target.name}`,
             detail: 'Se eliminó el negocio y sus productos vinculados del almacenamiento local.',
@@ -285,7 +285,7 @@ export function useWorkspace() {
           ...prev,
           products: prev.products.filter((p) => p.id !== id),
           activities: appendActivity(prev, {
-            agentId: 'nexo',
+            agentId: 'business',
             actionType: 'manual',
             title: `Producto eliminado: ${target.name}`,
             detail: 'Eliminado del catálogo local.',
@@ -990,7 +990,7 @@ export function useWorkspace() {
         {
           id: `msg-reset-${Date.now()}`,
           role: 'assistant',
-          agentId: 'nexo',
+          agentId: 'business',
           source: 'local',
           text:
             resetText ||
@@ -1009,7 +1009,7 @@ export function useWorkspace() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `nexo-business-ai-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `business-ai-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

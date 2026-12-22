@@ -140,7 +140,7 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
           </div>
 
           {visibleItems.length === 0 ? (
-            <div className="nexo-glass rounded-2xl p-10 text-center space-y-2">
+            <div className="business-glass rounded-2xl p-10 text-center space-y-2">
               <ShieldCheck className="w-8 h-8 text-emerald-400 mx-auto" />
               <p className="text-sm font-medium text-white">
                 {t('apr.emptyTitle', {
@@ -157,7 +157,7 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
           ) : (
             <div className="space-y-4">
               {visibleItems.map((item) => (
-                <article key={item.id} className="nexo-glass rounded-2xl p-5 space-y-4">
+                <article key={item.id} className="business-glass rounded-2xl p-5 space-y-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-xs text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-0.5">
@@ -269,7 +269,7 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
         </div>
 
         {/* Hybrid Policy Controls */}
-        <aside className="xl:col-span-4 nexo-glass rounded-2xl p-5 sm:p-6 space-y-5">
+        <aside className="xl:col-span-4 business-glass rounded-2xl p-5 sm:p-6 space-y-5">
           <div>
             <h2 className="text-base font-display font-semibold text-white">
               {t('apr.policyTitle')}
@@ -330,7 +330,7 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
       {/* Modal: Manual approval request */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
-          <div className="nexo-glass w-full max-w-lg rounded-2xl p-6 max-h-[90vh] overflow-y-auto">
+          <div className="business-glass w-full max-w-lg rounded-2xl p-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-slate-800">
               <h3 className="text-lg font-display font-semibold text-white">
                 {t('apr.modalTitle')}

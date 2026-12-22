@@ -111,7 +111,7 @@ export const AgentsView: React.FC<AgentsViewProps> = ({
           return (
             <article
               key={agent.id}
-              className="nexo-card-3d rounded-2xl p-5 flex flex-col justify-between gap-5"
+              className="business-card-3d rounded-2xl p-5 flex flex-col justify-between gap-5"
             >
               <div className="space-y-4">
                 <div className="flex items-start justify-between gap-3">

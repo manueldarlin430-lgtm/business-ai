@@ -14,14 +14,14 @@ import {
   translateLocally,
 } from './localTranslator';
 
-export interface NexoAutoAction {
+export interface BusinessAutoAction {
   type: 'create_task' | 'save_content_draft' | 'log_insight';
   agentId: AgentId;
   title: string;
   detail: string;
 }
 
-export interface NexoPendingApprovalInput {
+export interface BusinessPendingApprovalInput {
   title: string;
   agentId: AgentId;
   category: ApprovalCategory;
@@ -31,7 +31,7 @@ export interface NexoPendingApprovalInput {
   payloadPreview: string;
 }
 
-export interface NexoChatResult {
+export interface BusinessChatResult {
   source: 'gemini' | 'local';
   fallbackCode?: string;
   fallbackReason?: string;
@@ -39,8 +39,8 @@ export interface NexoChatResult {
   latencyMs?: number;
   reply: string;
   agentId: AgentId;
-  autoActions: NexoAutoAction[];
-  pendingApprovals: NexoPendingApprovalInput[];
+  autoActions: BusinessAutoAction[];
+  pendingApprovals: BusinessPendingApprovalInput[];
 }
 
 export interface ContentGenerationInput {
@@ -273,7 +273,7 @@ export function runLocalChatFallback(
   preferredAgent?: AgentId,
   fallbackCode?: string,
   fallbackReason?: string
-): NexoChatResult {
+): BusinessChatResult {
   const agentId = preferredAgent || detectAgentFromText(message);
 
   if (detectPromptInjection(message)) {
@@ -299,7 +299,7 @@ export function runLocalChatFallback(
     state.growth?.forecast
   );
 
-  const topBusiness = state.businesses[0]?.name || 'NEXO';
+  const topBusiness = state.businesses[0]?.name || 'BUSINESS AI';
   const topProduct = [...state.products].sort(
     (a, b) => (b.price - b.cost) - (a.price - a.cost)
   )[0];
@@ -333,8 +333,8 @@ export function runLocalChatFallback(
   const shouldRequestPublish = !isNegated && explicitPublishVerb;
   const shouldRequestMass = !isNegated && explicitMassVerb;
 
-  const autoActions: NexoAutoAction[] = [];
-  const pendingApprovals: NexoPendingApprovalInput[] = [];
+  const autoActions: BusinessAutoAction[] = [];
+  const pendingApprovals: BusinessPendingApprovalInput[] = [];
   let reply = '';
 
   const money = (n: number) => fmtMoney(n, locale);
@@ -561,13 +561,13 @@ export function runLocalChatFallback(
   };
 }
 
-export async function sendNexoChatCommand(
+export async function sendBusinessChatCommand(
   message: string,
   state: WorkspaceState,
   preferredAgent?: AgentId,
   locale: AppLocale = 'es-419',
   signal?: AbortSignal
-): Promise<NexoChatResult> {
+): Promise<BusinessChatResult> {
   const cleanedMessage = sanitizeText(message, 2000, true);
 
   if (detectPromptInjection(cleanedMessage)) {
@@ -617,7 +617,7 @@ export async function sendNexoChatCommand(
   };
 
   try {
-    const response = await fetch('/api/nexo/chat', {
+    const response = await fetch('/api/business/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       signal,
@@ -753,7 +753,7 @@ function runLocalContentFallback(
   fallbackReason?: string
 ): ContentGenerationResult {
   const locale: AppLocale = input.locale || 'es-419';
-  const biz = input.businessName || 'NEXO';
+  const biz = input.businessName || 'BUSINESS AI';
   const prod = input.productName || 'Main Offer';
   const aud = input.audience || 'ideal clients';
   const value = input.valueHint || 'time savings and clear ROI';
@@ -871,7 +871,7 @@ function runLocalContentFallback(
         fallbackCode,
         fallbackReason,
         title: `Guiones Redes Sociales — ${prod}`,
-        content: `GUION 1 (35s · Problema -> Solución)\n• 0-3s: "Si eres parte de ${aud}, esto te ahorrará horas esta semana."\n• 4-20s: "En ${biz} diseñamos ${prod} con foco en ${value} (${priceLabel})."\n• 21-35s: "Comenta 'NEXO' o toca el enlace del perfil."\n\nGUION 2 (30s · Prueba)\n• 0-3s: "3 razones por las que eligen ${prod}"\n• 4-30s: "Velocidad, ${value} y respaldo directo de ${biz}."`,
+        content: `GUION 1 (35s · Problema -> Solución)\n• 0-3s: "Si eres parte de ${aud}, esto te ahorrará horas esta semana."\n• 4-20s: "En ${biz} diseñamos ${prod} con foco en ${value} (${priceLabel})."\n• 21-35s: "Comenta 'BUSINESS AI' o toca el enlace del perfil."\n\nGUION 2 (30s · Prueba)\n• 0-3s: "3 razones por las que eligen ${prod}"\n• 4-30s: "Velocidad, ${value} y respaldo directo de ${biz}."`,
         highlights: ['2 guiones verticales 9:16', 'Tiempos segundo a segundo', 'CTA orientado a comentarios y enlace'],
       };
     case 'calendario':
@@ -887,7 +887,7 @@ function runLocalContentFallback(
   }
 }
 
-export async function generateNexoContent(
+export async function generateBusinessContent(
   input: ContentGenerationInput
 ): Promise<ContentGenerationResult> {
   const locale: AppLocale = input.locale || 'es-419';
@@ -897,7 +897,7 @@ export async function generateNexoContent(
   }
 
   try {
-    const response = await fetch('/api/nexo/generate', {
+    const response = await fetch('/api/business/generate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -968,7 +968,7 @@ export async function translateText(
   }
 
   try {
-    const response = await fetch('/api/nexo/translate', {
+    const response = await fetch('/api/business/translate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

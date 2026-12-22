@@ -192,7 +192,7 @@ export const BusinessesView: React.FC<BusinessesViewProps> = ({
         </h2>
 
         {businesses.length === 0 ? (
-          <div className="nexo-glass rounded-2xl p-10 text-center space-y-3">
+          <div className="business-glass rounded-2xl p-10 text-center space-y-3">
             <Briefcase className="w-8 h-8 text-cyan-400 mx-auto" />
             <h3 className="text-base font-semibold text-white">{t('biz.emptyTitle')}</h3>
             <p className="text-xs text-slate-400 max-w-md mx-auto">{t('biz.emptyBody')}</p>
@@ -211,7 +211,7 @@ export const BusinessesView: React.FC<BusinessesViewProps> = ({
               return (
                 <article
                   key={biz.id}
-                  className="nexo-card-3d rounded-2xl p-5 flex flex-col justify-between gap-4"
+                  className="business-card-3d rounded-2xl p-5 flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-3">
@@ -346,12 +346,12 @@ export const BusinessesView: React.FC<BusinessesViewProps> = ({
         </div>
 
         {filteredProducts.length === 0 ? (
-          <div className="nexo-glass rounded-2xl p-8 text-center space-y-2">
+          <div className="business-glass rounded-2xl p-8 text-center space-y-2">
             <p className="text-sm font-medium text-slate-200">{t('biz.noProductsTitle')}</p>
             <p className="text-xs text-slate-400">{t('biz.noProductsBody')}</p>
           </div>
         ) : (
-          <div className="nexo-glass rounded-2xl overflow-hidden">
+          <div className="business-glass rounded-2xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
@@ -450,7 +450,7 @@ export const BusinessesView: React.FC<BusinessesViewProps> = ({
           role="dialog"
           aria-modal="true"
         >
-          <div className="nexo-glass w-full max-w-lg rounded-2xl p-6 max-h-[90vh] overflow-y-auto">
+          <div className="business-glass w-full max-w-lg rounded-2xl p-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-slate-800">
               <h3 className="text-lg font-display font-semibold text-white">
                 {editingBizId ? t('biz.modalEditBiz') : t('biz.modalNewBiz')}
@@ -579,7 +579,7 @@ export const BusinessesView: React.FC<BusinessesViewProps> = ({
           role="dialog"
           aria-modal="true"
         >
-          <div className="nexo-glass w-full max-w-lg rounded-2xl p-6 max-h-[90vh] overflow-y-auto">
+          <div className="business-glass w-full max-w-lg rounded-2xl p-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-slate-800">
               <h3 className="text-lg font-display font-semibold text-white">
                 {editingProdId ? t('biz.modalEditProd') : t('biz.modalNewProd')}
@@ -730,7 +730,7 @@ export const BusinessesView: React.FC<BusinessesViewProps> = ({
           role="dialog"
           aria-modal="true"
         >
-          <div className="nexo-glass w-full max-w-sm rounded-2xl p-6 space-y-4">
+          <div className="business-glass w-full max-w-sm rounded-2xl p-6 space-y-4">
             <h3 className="text-base font-display font-semibold text-white">
               {confirmDelete.kind === 'business' ? t('biz.delBizTitle') : t('biz.delProdTitle')}
             </h3>
