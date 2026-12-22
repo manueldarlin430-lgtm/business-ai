@@ -1,4 +1,4 @@
-name: Publicar NEXO BUSINESS AI en GitHub Pages
+name: Publicar BUSINESS AI en GitHub Pages
 
 on:
   push:
@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install --legacy-peer-deps --no-audit --no-fund
-      - run: npx vite build --base=/nexo-business-ai/
+      - run: npx vite build --base=./
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
